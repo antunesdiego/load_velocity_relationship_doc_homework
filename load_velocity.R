@@ -71,6 +71,6 @@ ggplot(load_velocity_data, aes(x = velocity_ms, y = load_kg)) +
   annotate("text", x = 0.2, y = 5, label = paste("R²:", round(r_squared, digits = 4)), color = "black")
 
 #Save plot
-ggsave(paste0(main_folder, "/load_velocity_relationship_subject_1.png"))
+ggsave("data/load_velocity_plot_subject_1.png")
 #End of script
   

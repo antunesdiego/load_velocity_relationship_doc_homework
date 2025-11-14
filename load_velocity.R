@@ -21,7 +21,7 @@ ggplot(load_velocity_data, aes(x = velocity_ms, y = load_kg)) +
 load_velocity_lm <- lm(load_kg ~ velocity_ms, data = load_velocity_data)
 summary(load_velocity_lm)
 
-#Predict 1RM (load at 0 m/s)
+#Predict 1RM (load at 0.18 m/s)
 predicted_1RM <- predict(load_velocity_lm, newdata = data.frame(velocity_ms = 0.18))
 predicted_1RM
 cat("Predicted 1RM (load at 0 m/s):", predicted_1RM, "kg\n")
@@ -30,11 +30,6 @@ cat("Predicted 1RM (load at 0 m/s):", predicted_1RM, "kg\n")
 max_velocity <- (0 - coef(load_velocity_lm)[1]) / coef(load_velocity_lm)[2]
 cat("Predicted velocity at 0 load:", max_velocity, "m/s\n")
 
-
-
-#1RM real
-RM_real <- (0.16 - coef(load_velocity_lm)[1]) / coef(load_velocity_lm)[2]
-cat("Predicted velocity at 0.16 load:", RM_real, "m/s\n")
 
 
 #Calculate R-squared

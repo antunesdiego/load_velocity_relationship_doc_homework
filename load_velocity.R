@@ -67,6 +67,10 @@ ggplot(load_velocity_data, aes(x = velocity_ms, y = load_kg)) +
   scale_x_continuous(breaks = seq(0, 1.1, by = 0.1))
 
 #Save plot
+<<<<<<< HEAD
 ggsave("data/load_velocity_plot.png")
+=======
+ggsave("data/load_velocity_plot_subject_1.png")
+>>>>>>> 06eb5da5bebda35fe784da22e9ef921ef4af7bd7
 #End of script
   

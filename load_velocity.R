@@ -24,7 +24,7 @@ summary(load_velocity_lm)
 #Predict 1RM (load at 0.18 m/s)
 predicted_1RM <- predict(load_velocity_lm, newdata = data.frame(velocity_ms = 0.18))
 predicted_1RM
-cat("Predicted 1RM (load at 0 m/s):", predicted_1RM, "kg\n")
+cat("Predicted 1RM (load at 0.18 m/s):", predicted_1RM, "kg\n")
 
 #Predict velocity at 0 load or max velocity
 max_velocity <- (0 - coef(load_velocity_lm)[1]) / coef(load_velocity_lm)[2]
@@ -67,6 +67,6 @@ ggplot(load_velocity_data, aes(x = velocity_ms, y = load_kg)) +
   scale_x_continuous(breaks = seq(0, 1.1, by = 0.1))
 
 #Save plot
-ggsave("data/load_velocity_plot_subject_1.png")
+ggsave("data/load_velocity_plot.png")
 #End of script
   
